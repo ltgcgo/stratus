@@ -12,8 +12,8 @@ elif [ "$(command -v node 2>/dev/null)" != "" ]; then
 fi
 
 mkdir -p ./cache/archive
-#$selectedRuntime ./libs/fly-leaf@ltgcgo/loadAsync.mjs ./src/procedures/download.mjs
-rm -r ./cache/extracted
+$selectedRuntime ./libs/fly-leaf@ltgcgo/loadAsync.mjs ./src/procedures/download.mjs
+rm -r ./cache/extracted 2>/dev/null
 mkdir -p ./cache/extracted
 cd ./cache/extracted
 mkdir -p ./ant-amd64
