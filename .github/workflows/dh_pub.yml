@@ -61,6 +61,12 @@ jobs:
         run: PATH=./:$PATH bash ./shx build
       - name: Build and push the common image base
         run: PATH=./:$PATH bash ./shx submit base
+      - name: Build and push all base runtimes
+        run: PATH=./:$PATH bash ./shx submit allbase
+        continue-on-error: true
+      - name: Build and push all latest runtimes
+        run: PATH=./:$PATH bash ./shx submit all
+        continue-on-error: true
       - name: Build and push the Txiki.js runtime
         run: PATH=./:$PATH bash ./shx submit txiki
         continue-on-error: true
@@ -81,12 +87,6 @@ jobs:
         continue-on-error: true
       - name: Build and push the Ant runtime
         run: PATH=./:$PATH bash ./shx submit ant
-        continue-on-error: true
-      - name: Build and push all base runtimes
-        run: PATH=./:$PATH bash ./shx submit allbase
-        continue-on-error: true
-      - name: Build and push all latest runtimes
-        run: PATH=./:$PATH bash ./shx submit all
         continue-on-error: true
   check:
     needs: build
