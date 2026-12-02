@@ -1,4 +1,6 @@
 #!/bin/bash
+apt install -y init libatomic1
+
 archNative=$(uname -m)
 archLTGC=$archNative
 case $archNative in

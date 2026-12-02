@@ -9,4 +9,5 @@ RUN sh /data/install.sh
 
 EXPOSE 8000
 #CMD ["sh", "run.sh"]
-CMD ["sleep", "infinite"]
+#CMD ["sleep", "infinite"]
+CMD ["/sbin/init"]

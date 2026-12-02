@@ -1,4 +1,6 @@
 #!/bin/bash
+apt install -y init libatomic1
+
 archNative=$(uname -m)
 archLTGC=$archNative
 case $archNative in
@@ -9,14 +11,16 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./ant-${archLTGC}" "/bin"
+mv -v "./ant-${archLTGC}" "/bin/ant"
 rm -v "./ant-"*
-mv -v "./bun-${archLTGC}" "/bin"
+mv -v "./bun-${archLTGC}" "/bin/bun"
 rm -v "./bun-"*
-mv -v "./deno-${archLTGC}" "/bin"
+mv -v "./deno-${archLTGC}" "/bin/deno"
 rm -v "./deno-"*
-mv -v "./ende-${archLTGC}" "/bin"
+mv -v "./ende-${archLTGC}" "/bin/ende"
 rm -v "./ende-"*
+mv -v "./tjs-${archLTGC}" "/bin/tjs"
+rm -v "./tjs-"*
 mkdir -p /opt
 mv "./node-${archLTGC}" /opt/node
 ls -l /opt/node

@@ -83,7 +83,7 @@ brotli -dc ../../archive/txiki-amd64.br > tjs
 chmod +x tjs
 cd ..
 cd txiki-arm64
-brotli -dc ../../archive/txiki-amd64.br > tjs
+brotli -dc ../../archive/txiki-arm64.br > tjs
 chmod +x tjs
 cd ..
 cd ../..

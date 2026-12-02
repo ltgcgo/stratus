@@ -1,4 +1,6 @@
 #!/bin/bash
+apt install -y init libatomic1
+
 archNative=$(uname -m)
 archLTGC=$archNative
 case $archNative in
@@ -9,6 +11,6 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./bun-${archLTGC}" "/bin"
+mv -v "./bun-${archLTGC}" "/bin/bun"
 rm -v "./bun-"*
 exit

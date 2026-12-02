@@ -1,4 +1,6 @@
 #!/bin/bash
+apt install -y init libatomic1
+
 archNative=$(uname -m)
 archLTGC=$archNative
 case $archNative in
@@ -9,6 +11,6 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./deno-${archLTGC}" "/bin"
+mv -v "./deno-${archLTGC}" "/bin/deno"
 rm -v "./deno-"*
 exit
