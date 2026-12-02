@@ -10,7 +10,7 @@ on:
     - cron: '30 8 * * 5'
   push:
     branches: [ "main" ]
-    paths: 
+    paths:
       - "build_version"
       - ".github/workflows/**_pub.yml"
 
@@ -37,9 +37,17 @@ jobs:
           registry: ${{ env.REGISTRY }}
       - name: Generate distributable directory structure
         run: PATH=./:$PATH bash ./shx build
+      - name: Build and push all runtimes
+        #run: PATH=./:$PATH bash ./shx submit all
+      - name: Build and push the Ende runtime
+        #run: PATH=./:$PATH bash ./shx submit ende
       - name: Build and push the Deno runtime
-        run: PATH=./:$PATH bash ./shx submit deno
+        #run: PATH=./:$PATH bash ./shx submit deno
+      - name: Build and push the Ant runtime
+        #run: PATH=./:$PATH bash ./shx submit ant
       - name: Build and push the Bun runtime
-        run: PATH=./:$PATH bash ./shx submit bun
-      - name: Build and push the Node runtime
-        run: PATH=./:$PATH bash ./shx submit node
+        #run: PATH=./:$PATH bash ./shx submit bun
+      - name: Build and push the Txiki.js runtime
+        #run: PATH=./:$PATH bash ./shx submit txiki
+      - name: Build and push the Node.js runtime
+        #run: PATH=./:$PATH bash ./shx submit node
