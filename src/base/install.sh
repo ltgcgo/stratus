@@ -1,7 +1,7 @@
 #!/bin/bash
 apt update
 apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
-	init bash coreutils curl findutils grep procps sed
+	init bash brotli ca-certificates coreutils curl findutils grep procps sed
 apt clean
 chsh -s $(realpath $(which bash))
 rm /bin/sh

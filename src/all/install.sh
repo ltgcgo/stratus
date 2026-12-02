@@ -1,5 +1,5 @@
 #!/bin/bash
-apt update
+#apt update
 apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
 	libatomic1
 apt clean
