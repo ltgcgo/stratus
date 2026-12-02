@@ -1,5 +1,7 @@
 # stratus
-☕️ JavaScript runtime containers on `amd64` and `arm64`.
+☕️ JavaScript runtime containers.
+
+The base image is Debian on `amd64` and `arm64`.
 
 ## Variants
 | Runtimes | `amd64` | `arm64` | `riscv64` |

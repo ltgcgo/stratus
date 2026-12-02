@@ -18,6 +18,6 @@ rm -v "./deno-"*
 mv -v "./ende-${archLTGC}" "/bin"
 rm -v "./ende-"*
 mkdir -p /opt
-mv "./nodebase-${archLTGC}" /opt/node
-rm -rv "./nodebase-"*
+mv -v "./nodebase-${archLTGC}" /opt/node
+rm -r "./nodebase-"*
 exit

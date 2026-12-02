@@ -26,7 +26,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Setup QEMU
         uses: docker/setup-qemu-action@v4
       - name: Setup Deno
@@ -85,4 +85,28 @@ jobs:
         continue-on-error: true
       - name: Build and push the base Node.js LTS runtime
         run: PATH=./:$PATH bash ./shx submit nodebase
+        continue-on-error: true
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ltgcgo/stratus:all
+    steps:
+      - name: Print Ant version
+        run: ant --version
+        continue-on-error: true
+      - name: Print Bun version
+        run: bun --version
+        continue-on-error: true
+      - name: Print Deno version
+        run: deno --version
+        continue-on-error: true
+      - name: Print Ende version
+        run: ende --version
+        continue-on-error: true
+      - name: Print Node.js version
+        run: node --version
+        continue-on-error: true
+      - name: Print Txiki.js version
+        run: tjs --version
         continue-on-error: true

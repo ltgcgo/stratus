@@ -18,6 +18,6 @@ rm -v "./deno-"*
 mv -v "./ende-${archLTGC}" "/bin"
 rm -v "./ende-"*
 mkdir -p /opt
-mv "./node-${archLTGC}" /opt/node
-rm -rv "./node-"*
+mv -v "./node-${archLTGC}" /opt/node
+rm -r "./node-"*
 exit
