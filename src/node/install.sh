@@ -1,5 +1,7 @@
 #!/bin/bash
+apt update
 apt install -y init libatomic1
+apt clean
 
 archNative=$(uname -m)
 archLTGC=$archNative
