@@ -18,6 +18,10 @@ rm -v "./deno-"*
 mv -v "./ende-${archLTGC}" "/bin"
 rm -v "./ende-"*
 mkdir -p /opt
-mv -v "./node-${archLTGC}" /opt/node
+mv "./node-${archLTGC}" /opt/node
+ls -l /opt/node
 rm -r "./node-"*
+ls -1 "/opt/node/bin" | while IFS= read -r file; do
+	ln -s "/opt/node/bin/${file}" "${PREFIX}/bin/${file}"
+done
 exit
