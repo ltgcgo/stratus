@@ -5,8 +5,10 @@ apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
 	coreutils findutils grep procps sed \
 	bash brotli curl
 apt clean
+rm -rvf /etc/apt/sources.list.d
 curl -Lo /etc/apt/sources.list "https://github.com/ltgcgo/gel/raw/refs/heads/main/src/slimdeb/etc/apt/sources.list"
 sed -i "s/stable/trixie/g" /etc/apt/sources.list
+sed -i "s/http:/https:/g" /etc/apt/sources.list
 apt update
 chsh -s $(realpath $(which bash))
 rm /bin/sh
