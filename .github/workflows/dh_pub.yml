@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+      - name: Setup QEMU
+        uses: docker/setup-qemu-action@v4
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
@@ -50,10 +52,37 @@ jobs:
       - name: Log in to Codeberg Packages
         uses: redhat-actions/podman-login@v1
         with:
-          username: ltgc-ci
-          password: ${{ secrets.CODEBERG_TOKEN }}
+          username: ${{ secrets.CODEBERG_USER }}
+          password: ${{ secrets.CODEBERG_PASS }}
           registry: codeberg.org
       - name: Download all relevant files
         run: PATH=./:$PATH bash ./shx download
       - name: Generate distributable directory structure
         run: PATH=./:$PATH bash ./shx build
+      - name: Build and push all latest runtimes
+        run: PATH=./:$PATH bash ./shx submit all
+        continue-on-error: true
+      - name: Build and push all base runtimes
+        run: PATH=./:$PATH bash ./shx submit allbase
+        continue-on-error: true
+      - name: Build and push the Ende runtime
+        run: PATH=./:$PATH bash ./shx submit ende
+        continue-on-error: true
+      - name: Build and push the Deno runtime
+        run: PATH=./:$PATH bash ./shx submit deno
+        continue-on-error: true
+      - name: Build and push the Ant runtime
+        run: PATH=./:$PATH bash ./shx submit ant
+        continue-on-error: true
+      - name: Build and push the Bun runtime
+        run: PATH=./:$PATH bash ./shx submit bun
+        continue-on-error: true
+      - name: Build and push the Txiki.js runtime
+        run: PATH=./:$PATH bash ./shx submit txiki
+        continue-on-error: true
+      - name: Build and push the latest Node.js LTS runtime
+        run: PATH=./:$PATH bash ./shx submit node
+        continue-on-error: true
+      - name: Build and push the base Node.js LTS runtime
+        run: PATH=./:$PATH bash ./shx submit nodebase
+        continue-on-error: true

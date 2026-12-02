@@ -1,7 +1,7 @@
 #!/bin/bash
 archNative=$(uname -m)
 archLTGC=$archNative
-case $debArch in
+case $archNative in
 	"x86_64" | "amd64")
 		archLTGC="amd64"
 		;;

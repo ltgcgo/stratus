@@ -1,10 +1,27 @@
 #!/bin/bash
-SERVICE=stratus
+imageName=stratus
+
+function try_submit {
+	local archLTGC="${1}"
+	local qemuCPUm="${2}"
+
+	QEMU_CPU="${qemuCPUm}" podman build --platform "linux/${archLTGC}" --manifest "${imageName}" .
+	if [ "$?" != "0" ]; then
+		echo "Image build failed. Attempting to skip the step..."
+	fi
+}
+
 if [ -d "./dist/${1}/" ] ; then
-	cd ./dist/${1}
-	podman build -t ${SERVICE}_${1}_latest .
-	podman push ${SERVICE}_${1}_latest docker://docker.io/${DH_USER:-ltgc}/${SERVICE}:${1}
-	podman rmi ${SERVICE}_${1}_latest
+	cd "./dist/${1}"
+	podman manifest rm "${imageName}" 2>/dev/null || true
+	podman manifest create "${imageName}"
+	try_submit "amd64" "Nehalem-v1"
+	try_submit "arm64" "cortex-a55"
+	# try_submit "riscv64" "rva22u64"
+	podman manifest push --all "${imageName}" "ghcr.io/ltgcgo/${imageName}:${1}"
+	podman manifest push --all "${imageName}" "codeberg.org/ltgc/${imageName}:${1}"
+	podman manifest push --all "${imageName}" "docker.io/ltgc/${imageName}:${1}"
+	cd ../..
 else
 	echo "Image \"${1}\" not found."
 fi
