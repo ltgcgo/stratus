@@ -5,7 +5,7 @@ function try_submit {
 	local archLTGC="${1}"
 	local qemuCPUm="${2}"
 
-	QEMU_CPU="${qemuCPUm}" podman build --platform "linux/${archLTGC}" --manifest "${imageName}" .
+	QEMU_CPU="${qemuCPUm}" podman build --squash-all --platform "linux/${archLTGC}" --manifest "${imageName}" .
 	if [ "$?" != "0" ]; then
 		echo "Image build failed. Attempting to skip the step..."
 	fi

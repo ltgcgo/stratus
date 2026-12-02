@@ -1,7 +1,9 @@
 #!/bin/bash
 apt update
-apt install -y init libatomic1
+apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
+	init bash
 apt clean
+chsh -s $(realpath $(which bash))
 
 archNative=$(uname -m)
 archLTGC=$archNative
