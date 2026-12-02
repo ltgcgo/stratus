@@ -1,6 +1,7 @@
 #FROM docker.io/alpine:latest
 #FROM docker.io/frolvlad/alpine-glibc:latest
-FROM docker.io/library/debian:trixie-slim
+#FROM docker.io/library/debian:trixie-slim
+FROM localhost/stratus-base:latest
 
 WORKDIR /data
 

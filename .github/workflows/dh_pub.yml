@@ -59,6 +59,8 @@ jobs:
         run: PATH=./:$PATH bash ./shx download
       - name: Generate distributable directory structure
         run: PATH=./:$PATH bash ./shx build
+      - name: Build and push the common image base
+        run: PATH=./:$PATH bash ./shx submit base
       - name: Build and push the Txiki.js runtime
         run: PATH=./:$PATH bash ./shx submit txiki
         continue-on-error: true

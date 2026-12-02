@@ -1,11 +1,8 @@
 #!/bin/bash
 apt update
 apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
-	init bash coreutils findutils grep procps sed libatomic1
+	libatomic1
 apt clean
-chsh -s $(realpath $(which bash))
-rm /bin/sh
-ln -s ./bash /bin/sh
 
 archNative=$(uname -m)
 archLTGC=$archNative
