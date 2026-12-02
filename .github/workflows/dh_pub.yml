@@ -1,9 +1,4 @@
-name: Build for Docker Hub
-
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
+name: Build Podman images
 
 on:
   schedule:
@@ -12,42 +7,63 @@ on:
     branches: [ "main" ]
     paths:
       - "build_version"
-      - ".github/workflows/**_pub.yml"
+      - ".github/workflows/dh_pub.yml"
+      - "src/**"
+      - "sh/build.sh"
+      - "sh/download.sh"
+      - "sh/submit.sh"
 
 env:
-  # Use docker.io for Docker Hub if empty
-  REGISTRY: docker.io
   DH_ACCT: ${{ secrets.DH_USER }}
   DH_USER: ltgc
   DH_PASS: ${{ secrets.DH_PASS }}
+  CODEBERG_USER: ltgc-ci
+  CODEBERG_PASS: ${{ secrets.CODEBERG_TOKEN }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
-      - name: Log in to ${{ env.REGISTRY }}
+      - name: Log in to Docker Hub
         uses: redhat-actions/podman-login@v1
         with:
           username: ${{ env.DH_ACCT }}
           password: ${{ env.DH_PASS }}
-          registry: ${{ env.REGISTRY }}
+          registry: docker.io
+      - name: Log in to GitHub Packages
+        uses: redhat-actions/podman-login@v1
+        with:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: ghcr.io
+      - name: Log in to Codeberg Packages
+        uses: redhat-actions/podman-login@v1
+        with:
+          username: ${{ env.CODEBERG_USER }}
+          password: ${{ env.CODEBERG_PASS }}
+          registry: codeberg.org
       - name: Generate distributable directory structure
         run: PATH=./:$PATH bash ./shx build
-      - name: Build and push all runtimes
+      #- name: Build and push all latest runtimes
         #run: PATH=./:$PATH bash ./shx submit all
-      - name: Build and push the Ende runtime
+      #- name: Build and push all base runtimes
+        #run: PATH=./:$PATH bash ./shx submit allbase
+      #- name: Build and push the Ende runtime
         #run: PATH=./:$PATH bash ./shx submit ende
-      - name: Build and push the Deno runtime
+      #- name: Build and push the Deno runtime
         #run: PATH=./:$PATH bash ./shx submit deno
-      - name: Build and push the Ant runtime
+      #- name: Build and push the Ant runtime
         #run: PATH=./:$PATH bash ./shx submit ant
-      - name: Build and push the Bun runtime
+      #- name: Build and push the Bun runtime
         #run: PATH=./:$PATH bash ./shx submit bun
-      - name: Build and push the Txiki.js runtime
+      #- name: Build and push the Txiki.js runtime
         #run: PATH=./:$PATH bash ./shx submit txiki
-      - name: Build and push the Node.js runtime
+      #- name: Build and push the latest Node.js LTS runtime
         #run: PATH=./:$PATH bash ./shx submit node
+      #- name: Build and push the base Node.js LTS runtime
+        #run: PATH=./:$PATH bash ./shx submit nodebase
