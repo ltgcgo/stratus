@@ -16,6 +16,7 @@ const downloadTo = async (path, url) => {
 		});
 		if (!response.ok) throw(new TypeError(`Invalid response status: ${response.status}`));
 		await response.body.pipeTo(fileHandle.writable);
+		console.info(`Finished downloading "${path}" from "${url}".`);
 	} catch (err) {
 		console.info(`Downloading "${path}" from "${url}" has errored out.`);
 		try {

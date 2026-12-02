@@ -12,6 +12,7 @@
 | Txiki.js | Yes | Yes | Yes |
 
 - `all`: All latest runtimes supported by _Fly Leaf_ ([Codeberg](https://codeberg.org/ltgc/stratus), [GitHub](https://github.com/ltgcgo/fly-leaf)).
+- `allbase`: All latest baseline runtimes supported by _Fly Leaf_.
 - `ant`: [Ant](https://antjs.org/) latest.
 - `bun`: [Bun](https://bun.sh/) latest.
 - `deno`: [Deno](https://deno.land/) latest.
