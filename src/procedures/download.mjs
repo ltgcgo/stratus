@@ -99,8 +99,10 @@ try {
 };
 
 (await Promise.allSettled([
-	downloadTo(`cache/archive/ant-arm64.zip`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-aarch64.zip`),
-	downloadTo(`cache/archive/ant-amd64.zip`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-x64.zip`),
+	//downloadTo(`cache/archive/ant-arm64.zip`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-aarch64.zip`),
+	//downloadTo(`cache/archive/ant-amd64.zip`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-x64.zip`),
+	downloadTo(`cache/archive/ant-arm64`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-aarch64`),
+	downloadTo(`cache/archive/ant-amd64`, `https://github.com/theMackabu/ant/releases/latest/download/ant-linux-x64`),
 	downloadTo(`cache/archive/bun-arm64.zip`, `https://github.com/oven-sh/bun/releases/latest/download/bun-linux-aarch64.zip`),
 	downloadTo(`cache/archive/bun-amd64.zip`, `https://github.com/oven-sh/bun/releases/latest/download/bun-linux-x64.zip`),
 	downloadTo(`cache/archive/deno-arm64.zip`, `https://github.com/denoland/deno/releases/latest/download/deno-aarch64-unknown-linux-gnu.zip`),

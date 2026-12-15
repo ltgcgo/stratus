@@ -33,10 +33,14 @@ mkdir -p ./porffor-arm64
 mkdir -p ./txiki-amd64
 mkdir -p ./txiki-arm64
 cd ant-amd64
-unzip -q ../../archive/ant-amd64.zip
+#unzip -q ../../archive/ant-amd64.zip
+cp ../../archive/ant-amd64 ./
+chmod +x ant-amd64
 cd ..
 cd ant-arm64
-unzip -q ../../archive/ant-arm64.zip
+#unzip -q ../../archive/ant-arm64.zip
+cp ../../archive/ant-arm64 ./
+chmod +x ant-arm64
 cd ..
 cd bun-amd64
 unzip -q ../../archive/bun-amd64.zip
