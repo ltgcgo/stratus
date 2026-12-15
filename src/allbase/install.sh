@@ -1,7 +1,8 @@
 #!/bin/bash
 #apt update
 apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
-	libatomic1
+	libatomic1 \
+	binutils pkgconf libbrotli-dev libssl-dev libuv1-dev zlib1g-dev libzstd-dev
 apt clean
 
 archNative=$(uname -m)
@@ -22,6 +23,8 @@ mv -v "./deno-${archLTGC}" "/bin/deno"
 rm -v "./deno-"*
 mv -v "./ende-${archLTGC}" "/bin/ende"
 rm -v "./ende-"*
+mv -v "./porf-${archLTGC}" "/bin/porf"
+rm -v "./porf-"*
 mv -v "./tjs-${archLTGC}" "/bin/tjs"
 rm -v "./tjs-"*
 mkdir -p /opt

@@ -3,7 +3,7 @@ apt update
 apt -o Dpkg::Options::=--force-confnew install --no-install-recommends -y \
 	init apt-transport-https ca-certificates \
 	coreutils findutils grep procps sed \
-	bash brotli curl
+	bash brotli curl unzip
 apt clean
 rm -rvf /etc/apt/sources.list.d
 curl -Lo /etc/apt/sources.list "https://github.com/ltgcgo/gel/raw/refs/heads/main/src/slimdeb/etc/apt/sources.list"

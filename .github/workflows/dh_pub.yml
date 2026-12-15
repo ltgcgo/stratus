@@ -67,6 +67,9 @@ jobs:
       - name: Build and push the Txiki.js runtime
         run: PATH=./:$PATH bash ./shx submit txiki
         continue-on-error: true
+      - name: Build and push the Porffor runtime
+        run: PATH=./:$PATH bash ./shx submit porffor
+        continue-on-error: true
       - name: Build and push the latest Node.js LTS runtime
         run: PATH=./:$PATH bash ./shx submit node
         continue-on-error: true
@@ -108,6 +111,9 @@ jobs:
         continue-on-error: true
       - name: Print Node.js version
         run: node --version
+        continue-on-error: true
+      - name: Print Porffor version
+        run: porf --version
         continue-on-error: true
       - name: Print Txiki.js version
         run: tjs --version

@@ -28,6 +28,8 @@ mkdir -p ./node-amd64
 mkdir -p ./node-arm64
 mkdir -p ./nodebase-amd64
 mkdir -p ./nodebase-arm64
+mkdir -p ./porffor-amd64
+mkdir -p ./porffor-arm64
 mkdir -p ./txiki-amd64
 mkdir -p ./txiki-arm64
 cd ant-amd64
@@ -77,6 +79,12 @@ cd nodebase-arm64
 tar Jxf ../../archive/nodebase-arm64.tar.xz
 mv */* .
 rmdir * 2>/dev/null
+cd ..
+cd porffor-amd64
+tar zxf ../../archive/porffor-amd64.tar.gz
+cd ..
+cd porffor-arm64
+tar zxf ../../archive/porffor-arm64.tar.gz
 cd ..
 cd txiki-amd64
 brotli -dc ../../archive/txiki-amd64.br > tjs

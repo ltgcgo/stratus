@@ -11,6 +11,7 @@ The base image is Debian on `amd64` and `arm64`. Intended for both CI/CD and gen
 | Deno | Yes | Yes | No |
 | Ende | Yes | Yes | No |
 | Node.js | Yes | Yes | No |
+| Porffor | Yes | Yes | No |
 | Txiki.js | Yes | Yes | Yes |
 
 - `all`: All latest runtimes supported by _Fly Leaf_ ([Codeberg](https://codeberg.org/ltgc/stratus), [GitHub](https://github.com/ltgcgo/fly-leaf)).
@@ -21,6 +22,7 @@ The base image is Debian on `amd64` and `arm64`. Intended for both CI/CD and gen
 - `ende`: [Ende](https://ende.sh/) latest.
 - `nodebase`: [Node.js](https://nodejs.org/) LTS baseline, the oldest supported Node.js LTS version.
 - `node`: [Node.js](https://nodejs.org/) LTS latest.
+- `porffor`: [Porffor](https://porffor.dev/) latest.
 - `txiki`: [Txiki.js](https://txikijs.org/) latest. Binaries fetched from [our own build service](https://github.com/ltgcgo/build-service-bin/releases/tag/build-txiki).
 
-Porffor isn't yet included due to an unknown dependency graph. Zig will be included for easy cross-platform compiling.
+The Porffor container includes Zig for easy cross-platform compiling, however cross-platform compiling isn't yet fully supported. `all` and `allbase` do not support cross-platform compiling for Porffor.

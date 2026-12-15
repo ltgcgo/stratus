@@ -107,6 +107,8 @@ try {
 	downloadTo(`cache/archive/deno-amd64.zip`, `https://github.com/denoland/deno/releases/latest/download/deno-x86_64-unknown-linux-gnu.zip`),
 	downloadTo(`cache/archive/ende-arm64.zip`, `https://github.com/theende/ende/releases/latest/download/ende-aarch64-unknown-linux-gnu.zip`),
 	downloadTo(`cache/archive/ende-amd64.zip`, `https://github.com/theende/ende/releases/latest/download/ende-x86_64-unknown-linux-gnu.zip`),
+	downloadTo(`cache/archive/porffor-arm64.tar.gz`, `https://github.com/CanadaHonk/porffor/releases/latest/download/porffor-linux-arm64.tar.gz`),
+	downloadTo(`cache/archive/porffor-amd64.tar.gz`, `https://github.com/CanadaHonk/porffor/releases/latest/download/porffor-linux-x64.tar.gz`),
 	downloadTo(`cache/archive/txiki-arm64.br`, `https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-arm64-linux-gnu.br`),
 	downloadTo(`cache/archive/txiki-amd64.br`, `https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-amd64-linux-gnu.br`)
 ])).forEach((e) => {
