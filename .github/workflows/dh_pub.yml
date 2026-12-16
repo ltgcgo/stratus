@@ -91,6 +91,9 @@ jobs:
       - name: Build and push all latest runtimes
         run: PATH=./:$PATH bash ./shx submit all
         continue-on-error: true
+      - name: Build and push the native toolchains
+        run: PATH=./:$PATH bash ./shx submit ant
+        continue-on-error: true
   check:
     needs: build
     runs-on: ubuntu-latest

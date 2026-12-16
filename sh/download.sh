@@ -69,14 +69,14 @@ cd ende-arm64
 unzip -q ../../archive/ende-arm64.zip
 cd ..
 cd go-amd64
-tar zxf -q ../../archive/go-amd64.tar.gz
+tar zxf ../../archive/go-amd64.tar.gz
 mv */* .
-rmdir *
+rmdir * 2>/dev/null
 cd ..
 cd go-arm64
-tar zxf -q ../../archive/go-arm64.tar.gz
+tar zxf ../../archive/go-arm64.tar.gz
 mv */* .
-rmdir *
+rmdir * 2>/dev/null
 cd ..
 cd node-amd64
 tar Jxf ../../archive/node-amd64.tar.xz

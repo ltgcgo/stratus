@@ -16,6 +16,22 @@ ln -s /opt/go/bin/gofmt /bin/
 mv ./zig /opt/
 ln -s /opt/zig/zig /bin/
 
+# Configure C and C++ alias
+mkdir -p /opt/zigcx
+mv ar /opt/zigcx/
+mv c++ /opt/zigcx/
+mv cc /opt/zigcx/
+mv objcopy /opt/zigcx/
+mv objdump /opt/zigcx/
+mv ranlib /opt/zigcx/
+ls -1 /opt/zigcx/ | while IFS= read -r file; do
+	ln -s "/opt/zigcx/${file}" "/bin/" 2>/dev/null && echo "Linked ${file} to Zig."
+done
+ln -s ./cc /bin/clang
+ln -s ./cc /bin/gcc
+ln -s ./c++ /bin/clang++
+ln -s ./c++ /bin/g++
+
 # Configure Rust
 export CARGO_HOME=/opt/cargo
 export RUSTUP_HOME=/opt/rustup
