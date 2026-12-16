@@ -72,11 +72,13 @@ cd go-amd64
 tar zxf ../../archive/go-amd64.tar.gz
 mv */* .
 rmdir * 2>/dev/null
+rm -r test
 cd ..
 cd go-arm64
 tar zxf ../../archive/go-arm64.tar.gz
 mv */* .
 rmdir * 2>/dev/null
+rm -r test
 cd ..
 cd node-amd64
 tar Jxf ../../archive/node-amd64.tar.xz
