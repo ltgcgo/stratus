@@ -1,5 +1,5 @@
 # stratus
-☕️ JavaScript runtime containers.
+☕️ Development containers for various languages.
 
 The base image is Debian on `amd64` and `arm64`. Intended for both CI/CD and general development use.
 
@@ -10,6 +10,9 @@ podman run --rm -it -v "$PWD:/data:O" docker.io/ltgc/stratus:allbase bash
 ```
 
 ## Variants
+Check the existence of tags before using!
+
+### Runtimes
 | Runtimes | `amd64` | `arm64` | `riscv64` |
 | -------- | ------- | ------- | --------- |
 | Ant | Yes | Yes | No |
@@ -31,4 +34,15 @@ podman run --rm -it -v "$PWD:/data:O" docker.io/ltgc/stratus:allbase bash
 - `porffor`: [Porffor](https://porffor.dev/) latest.
 - `txiki`: [Txiki.js](https://txikijs.org/) latest. Binaries fetched from [our own build service](https://github.com/ltgcgo/build-service-bin/releases/tag/build-txiki).
 
-The Porffor container includes Zig for easy cross-platform compiling, however cross-platform compiling isn't yet fully supported. `all` and `allbase` do not support cross-platform compiling for Porffor.
+Several things to notice:
+- The Porffor container includes Zig for easy cross-platform compiling, however cross-platform compiling isn't yet fully supported. `all` and `allbase` do not support cross-platform compiling for Porffor.
+- Belladonna is included with Fly Leaf whenever available.
+
+### Serverless function development
+Stratus does not currently provide such images until Fly Leaf supports any.
+
+### Other
+- `native`: Compiler toolchains for native development.
+  - Latest stable compilers for Go, Rust and Zig are available. C and C++ support is provided by Zig.
+  - A single swappable JS runtime supported by Fly Leaf is also included for various purposes. Stick to async-only Deno APIs to keep your scripts functional, which the list is [available on JSR](https://jsr.io/@ltgc/fly-leaf/doc/async).
+  - [`rust-codegen-c`](https://github.com/rustic-compiler/rustc_codegen_c) is also included for broader compiling support whenever available.

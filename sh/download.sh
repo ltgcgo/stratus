@@ -24,6 +24,8 @@ mkdir -p ./deno-amd64
 mkdir -p ./deno-arm64
 mkdir -p ./ende-amd64
 mkdir -p ./ende-arm64
+mkdir -p ./go-amd64
+mkdir -p ./go-arm64
 mkdir -p ./node-amd64
 mkdir -p ./node-arm64
 mkdir -p ./nodebase-amd64
@@ -32,6 +34,8 @@ mkdir -p ./porffor-amd64
 mkdir -p ./porffor-arm64
 mkdir -p ./txiki-amd64
 mkdir -p ./txiki-arm64
+mkdir -p ./zig-amd64
+mkdir -p ./zig-arm64
 cd ant-amd64
 #unzip -q ../../archive/ant-amd64.zip
 cp ../../archive/ant-amd64 ./
@@ -63,6 +67,16 @@ unzip -q ../../archive/ende-amd64.zip
 cd ..
 cd ende-arm64
 unzip -q ../../archive/ende-arm64.zip
+cd ..
+cd go-amd64
+tar zxf -q ../../archive/go-amd64.tar.gz
+mv */* .
+rmdir *
+cd ..
+cd go-arm64
+tar zxf -q ../../archive/go-arm64.tar.gz
+mv */* .
+rmdir *
 cd ..
 cd node-amd64
 tar Jxf ../../archive/node-amd64.tar.xz
@@ -97,6 +111,16 @@ cd ..
 cd txiki-arm64
 brotli -dc ../../archive/txiki-arm64.br > tjs
 chmod +x tjs
+cd ..
+cd zig-amd64
+tar Jxf ../../archive/zig-amd64.tar.xz
+mv */* .
+rmdir * 2>/dev/null
+cd ..
+cd zig-arm64
+tar Jxf ../../archive/zig-arm64.tar.xz
+mv */* .
+rmdir * 2>/dev/null
 cd ..
 cd ../..
 exit
