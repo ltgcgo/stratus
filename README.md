@@ -3,11 +3,13 @@
 
 The base image is Debian on `amd64` and `arm64`. Intended for both CI/CD and general development use.
 
-To quickly test the runtimes out, run the following command:
+To quickly test the runtimes out without starting `systemd`, run the following command:
 
 ```sh
 podman run --rm -it -v "$PWD:/data:O" docker.io/ltgc/stratus:allbase bash
 ```
+
+The images are published to [Codeberg](https://codeberg.org/ltgc/-/packages/container/stratus), [GitHub](https://github.com/ltgcgo/stratus/pkgs/container/stratus) and [Docker Hub](https://hub.docker.com/r/ltgc/stratus).
 
 ## Variants
 Check the existence of tags before using!
