@@ -3,6 +3,12 @@
 
 The base image is Debian on `amd64` and `arm64`. Intended for both CI/CD and general development use.
 
+To quickly test the runtimes out, run the following command:
+
+```sh
+podman run --rm -it -v "$PWD:/data:O" docker.io/ltgc/stratus:allbase bash
+```
+
 ## Variants
 | Runtimes | `amd64` | `arm64` | `riscv64` |
 | -------- | ------- | ------- | --------- |
