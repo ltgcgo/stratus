@@ -14,6 +14,5 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./porf-${archLTGC}" "/bin/porf"
-rm -v "./porf-"*
+mv -v "./porf" "/bin/porf"
 exit

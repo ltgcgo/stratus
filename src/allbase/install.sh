@@ -15,22 +15,15 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./ant-${archLTGC}" "/bin/ant"
-rm -v "./ant-"*
-mv -v "./bun-${archLTGC}" "/bin/bun"
-rm -v "./bun-"*
-mv -v "./deno-${archLTGC}" "/bin/deno"
-rm -v "./deno-"*
-mv -v "./ende-${archLTGC}" "/bin/ende"
-rm -v "./ende-"*
-mv -v "./porf-${archLTGC}" "/bin/porf"
-rm -v "./porf-"*
-mv -v "./tjs-${archLTGC}" "/bin/tjs"
-rm -v "./tjs-"*
+mv -v "./ant" "/bin/ant"
+mv -v "./bun" "/bin/bun"
+mv -v "./deno" "/bin/deno"
+mv -v "./ende" "/bin/ende"
+mv -v "./porf" "/bin/porf"
+mv -v "./tjs" "/bin/tjs"
 mkdir -p /opt
-mv "./nodebase-${archLTGC}" /opt/node
+mv "./nodebase" /opt/node
 ls -l /opt/node
-rm -r "./nodebase-"*
 ls -1 "/opt/node/bin" | while IFS= read -r file; do
 	ln -s "/opt/node/bin/${file}" "${PREFIX}/bin/${file}"
 done

@@ -9,6 +9,5 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./deno-${archLTGC}" "/bin/deno"
-rm -v "./deno-"*
+mv -v "./deno" "/bin/deno"
 exit

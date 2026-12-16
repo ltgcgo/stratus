@@ -3,9 +3,11 @@
 #FROM docker.io/library/debian:trixie-slim
 FROM localhost/stratus-base:latest
 
+ARG TARGETARCH
+
 WORKDIR /data
 
-COPY ./includes /data/
+COPY ./includes-${TARGETARCH} /data/
 RUN sh /data/install.sh
 
 EXPOSE 8000

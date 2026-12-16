@@ -15,9 +15,8 @@ case $archNative in
 		;;
 esac
 mkdir -p /opt
-mv "./nodebase-${archLTGC}" /opt/node
+mv "./nodebase" /opt/node
 ls -l /opt/node
-rm -r "./nodebase-"*
 ls -1 "/opt/node/bin" | while IFS= read -r file; do
 	ln -s "/opt/node/bin/${file}" "${PREFIX}/bin/${file}"
 done

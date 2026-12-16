@@ -9,6 +9,5 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./ant-${archLTGC}" "/bin/ant"
-rm -v "./ant-"*
+mv -v "./ant" "/bin/ant"
 exit

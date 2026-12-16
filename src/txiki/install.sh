@@ -9,6 +9,5 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./tjs-${archLTGC}" "/bin/tjs"
-rm -v "./tjs-"*
+mv -v "./tjs" "/bin/tjs"
 exit

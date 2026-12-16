@@ -9,6 +9,5 @@ case $archNative in
 		archLTGC="arm64"
 		;;
 esac
-mv -v "./ende-${archLTGC}" "/bin/ende"
-rm -v "./ende-"*
+mv -v "./ende" "/bin/ende"
 exit

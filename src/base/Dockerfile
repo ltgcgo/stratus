@@ -2,9 +2,11 @@
 #FROM docker.io/frolvlad/alpine-glibc:latest
 FROM docker.io/library/debian:trixie-slim
 
+ARG TARGETARCH
+
 WORKDIR /data
 
-COPY ./includes /data/
+COPY ./includes-${TARGETARCH} /data/
 RUN sh /data/install.sh
 
 EXPOSE 8000
